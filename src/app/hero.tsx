@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight, Car, Clock3, MapPin, Phone, ShoppingBag, Star } from 'lucide-react'
 import { DIRECTIONS_URL, DOORDASH_URL, PHONE_DISPLAY, PHONE_HREF, SQUARE_URL } from './site-data'
 
@@ -51,6 +52,7 @@ export default function Hero() {
                 <Phone className="h-4 w-4 text-red-800" aria-hidden="true" /> Call in an order: {PHONE_DISPLAY}
               </a>
             </div>
+            <Link href="/events" className="mt-6 inline-flex items-center gap-2 border-b border-red-900/30 pb-1 font-bold text-red-900 transition hover:border-red-900 hover:text-red-700">Planning a gathering? Explore events &amp; catering <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
           </div>
 
           <div className="relative mx-auto w-full max-w-2xl lg:mx-0">

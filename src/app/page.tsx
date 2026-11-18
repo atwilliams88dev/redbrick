@@ -1,5 +1,6 @@
 import Header from "./header"
 import Hero from "./hero"
+import EventsPromo from "./events-promo"
 import Footer from "./footer";
 import FoodMenu from "./food";
 import Team from "./team"
@@ -98,6 +99,7 @@ export default function Home() {
       <Header/>
       <main>
         <Hero/>
+        <EventsPromo />
         <OrderOptions />
         <FoodMenu/>
         <Visit/>

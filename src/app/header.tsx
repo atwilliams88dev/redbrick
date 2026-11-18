@@ -36,6 +36,7 @@ export default function Header() {
           <div className="hidden items-center gap-6 text-sm font-bold text-stone-700 lg:flex">
             <Link href="/#specials" className="transition hover:text-red-800">Popular picks</Link>
             <Link href="/menu" className="transition hover:text-red-800">Menu</Link>
+            <Link href="/events" className="transition hover:text-red-800">Events</Link>
             <Link href="/#reviews" className="transition hover:text-red-800">Reviews</Link>
             <Link href="/visit" className="transition hover:text-red-800">Visit &amp; hours</Link>
           </div>
@@ -74,6 +75,7 @@ export default function Header() {
           </div>
         </div>
       </nav>
+      <div className="border-t border-red-900/10 px-4 py-2 text-center text-sm font-bold text-red-900 lg:hidden"><Link href="/events">Plan an event or catering →</Link></div>
     </header>
   )
 }

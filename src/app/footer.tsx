@@ -7,6 +7,7 @@ import { WeeklyHours } from "./business-hours";
 const navigation = {
   footer: [
     { name: 'Full Menu', href: '/menu', internal: true },
+    { name: 'Events & Catering', href: '/events', internal: true },
     { name: 'Popular Picks', href: '/#specials' },
     { name: 'Customer Reviews', href: '/#reviews' },
     { name: 'Visit & Hours', href: '/visit', internal: true },
