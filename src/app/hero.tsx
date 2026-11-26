@@ -1,9 +1,33 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Car, Clock3, MapPin, Phone, ShoppingBag, Star } from 'lucide-react'
 import { DIRECTIONS_URL, DOORDASH_URL, PHONE_DISPLAY, PHONE_HREF, SQUARE_URL } from './site-data'
 
 export default function Hero() {
+  const [showBlackFriday, setShowBlackFriday] = useState(false)
+
+  useEffect(() => {
+    // Explicit Central-time boundaries keep this correct across visitor time zones
+    // and static builds. Restore the usual feature when the promotion expires.
+    const updatePromotion = () => {
+      const now = Date.now()
+      setShowBlackFriday(
+        now >= Date.parse('2026-11-26T00:00:00-06:00') &&
+        now < Date.parse('2026-11-28T00:00:00-06:00'),
+      )
+    }
+    updatePromotion()
+    const timer = window.setInterval(updatePromotion, 1000)
+    window.addEventListener('focus', updatePromotion)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', updatePromotion)
+    }
+  }, [])
+
   return (
     <section
       id="hero"
@@ -56,6 +80,34 @@ export default function Hero() {
           </div>
 
           <div className="relative mx-auto w-full max-w-2xl lg:mx-0">
+            {showBlackFriday ? (
+              <div className="overflow-hidden rounded-[2rem] bg-red-950 text-white shadow-2xl shadow-red-950/20">
+                <div className="relative h-56 sm:h-64">
+                  <Image
+                    src="/google-ads/doordash-large-pizza-1200.jpg"
+                    alt="Redbrick pepperoni pizza fresh from the oven"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-red-950 to-transparent" />
+                  <p className="absolute bottom-5 left-6 rounded-full bg-amber-300 px-4 py-2 text-sm font-extrabold uppercase tracking-widest text-red-950 sm:left-8">Black Friday special</p>
+                </div>
+                <div className="px-6 pb-8 sm:px-8">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <p className="font-serif text-8xl font-bold tracking-tight">$8</p>
+                    <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">Any large<br />1-topping pizza</h2>
+                  </div>
+                  <p className="mt-4 text-base text-red-100">Carry out or In Store Only</p>
+                  <a href={`${SQUARE_URL}/?location=LG0VKDJCZQ0MM&item=DYQGA6GHMKXXCUTF6Q64DT4F#TV7YXWULVXN3RGQOUVEFWTH7`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-4 text-base font-bold text-red-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                    Order pizza on Square
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <>
             <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-red-950 shadow-2xl shadow-red-950/20">
               <Image
                 src="/norms.jpeg"
@@ -82,6 +134,8 @@ export default function Hero() {
               width={320}
               height={240}
             />
+              </>
+            )}
           </div>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col gap-3 border-t border-red-900/10 px-6 py-5 text-sm text-stone-600 sm:flex-row sm:items-center sm:justify-between lg:px-8">
