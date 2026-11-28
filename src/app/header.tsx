@@ -1,3 +1,4 @@
+import { SQUARE_URL } from './site-data'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Car, Phone, ShoppingBag } from 'lucide-react'
@@ -55,7 +56,7 @@ export default function Header() {
               <span>Call to order</span>
             </a>
             <a
-              href="https://redbrick-coffee-deli.square.site"
+              href={SQUARE_URL}
               className="inline-flex items-center gap-2 rounded-full bg-red-900 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-800 sm:px-5"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />

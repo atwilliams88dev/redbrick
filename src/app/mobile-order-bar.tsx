@@ -1,3 +1,4 @@
+import { SQUARE_URL } from './site-data'
 import { Car, Phone, ShoppingBag } from 'lucide-react'
 
 export default function MobileOrderBar() {
@@ -6,7 +7,7 @@ export default function MobileOrderBar() {
       <a href="tel:16187409060" className="inline-flex items-center justify-center gap-1.5 rounded-full border border-red-900/25 px-3 py-3 text-xs font-bold text-red-950">
         <Phone className="h-4 w-4" aria-hidden="true" /> Call
       </a>
-      <a href="https://redbrick-coffee-deli.square.site" className="inline-flex items-center justify-center gap-1.5 rounded-full bg-red-900 px-3 py-3 text-xs font-bold text-white shadow-sm">
+      <a href={SQUARE_URL} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-red-900 px-3 py-3 text-xs font-bold text-white shadow-sm">
         <ShoppingBag className="h-4 w-4" aria-hidden="true" /> Pickup
       </a>
       <a href="https://www.doordash.com/store/red-brick-coffee-&-deli-salem-44802063/109386948/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-full border border-red-900/25 px-3 py-3 text-xs font-bold text-red-950">

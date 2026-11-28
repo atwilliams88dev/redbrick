@@ -1,3 +1,4 @@
+import { SQUARE_URL } from './site-data'
 import { SVGProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ const navigation = {
     { name: 'Popular Picks', href: '/#specials' },
     { name: 'Customer Reviews', href: '/#reviews' },
     { name: 'Visit & Hours', href: '/visit', internal: true },
-    { name: 'Order Online', href: 'https://redbrick-coffee-deli.square.site/' },
+    { name: 'Order Online', href: SQUARE_URL },
   ],
   social: [
     {
@@ -105,7 +106,7 @@ const navigation = {
                   </a>
                 ))}
               </div>
-              <a href="https://redbrick-coffee-deli.square.site/" className="mt-6 inline-flex items-center gap-2 rounded-full bg-red-900 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-red-800"><ShoppingBag className="h-4 w-4" aria-hidden="true" /> Order pickup</a>
+              <a href={SQUARE_URL} className="mt-6 inline-flex items-center gap-2 rounded-full bg-red-900 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-red-800"><ShoppingBag className="h-4 w-4" aria-hidden="true" /> Order pickup</a>
             </div>
             </div>
 

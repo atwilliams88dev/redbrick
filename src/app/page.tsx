@@ -1,3 +1,4 @@
+import { SQUARE_URL } from './site-data'
 import Header from "./header"
 import Hero from "./hero"
 import EventsPromo from "./events-promo"
@@ -71,7 +72,7 @@ const localBusinessJsonLd = {
   ],
   potentialAction: {
     '@type': 'OrderAction',
-    target: 'https://redbrick-coffee-deli.square.site/',
+    target: SQUARE_URL,
   },
 }
 
