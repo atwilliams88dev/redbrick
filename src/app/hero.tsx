@@ -1,4 +1,4 @@
-'use client'
+"use client"
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
@@ -7,24 +7,30 @@ import { ArrowRight, Car, Clock3, MapPin, Phone, ShoppingBag, Star } from 'lucid
 import { DIRECTIONS_URL, DOORDASH_URL, PHONE_DISPLAY, PHONE_HREF, SQUARE_URL } from './site-data'
 
 export default function Hero() {
-  const [showBlackFriday, setShowBlackFriday] = useState(false)
+  const [featuredDay, setFeaturedDay] = useState<'tuesday' | 'friday' | 'default'>('default')
 
   useEffect(() => {
-    // Explicit Central-time boundaries keep this correct across visitor time zones
-    // and static builds. Restore the usual feature when the promotion expires.
-    const updatePromotion = () => {
-      const now = Date.now()
-      setShowBlackFriday(
-        now >= Date.parse('2026-11-26T00:00:00-06:00') &&
-        now < Date.parse('2026-11-28T00:00:00-06:00'),
-      )
+    const updateDay = () => {
+      const previewDay = new URLSearchParams(window.location.search).get('previewDay')
+      if (previewDay === 'tuesday' || previewDay === 'friday') {
+        setFeaturedDay(previewDay)
+        return
+      }
+
+      const weekday = new Intl.DateTimeFormat('en-US', {
+        weekday: 'long',
+        timeZone: 'America/Chicago',
+      }).format(new Date())
+
+      setFeaturedDay(weekday === 'Friday' ? 'friday' : weekday === 'Tuesday' ? 'tuesday' : 'default')
     }
-    updatePromotion()
-    const timer = window.setInterval(updatePromotion, 1000)
-    window.addEventListener('focus', updatePromotion)
+
+    updateDay()
+    const interval = window.setInterval(updateDay, 60_000)
+    window.addEventListener('focus', updateDay)
     return () => {
-      window.clearInterval(timer)
-      window.removeEventListener('focus', updatePromotion)
+      window.clearInterval(interval)
+      window.removeEventListener('focus', updateDay)
     }
   }, [])
 
@@ -80,60 +86,87 @@ export default function Hero() {
           </div>
 
           <div className="relative mx-auto w-full max-w-2xl lg:mx-0">
-            {showBlackFriday ? (
+            {featuredDay === 'friday' ? (
               <div className="overflow-hidden rounded-[2rem] bg-red-950 text-white shadow-2xl shadow-red-950/20">
                 <div className="relative h-56 sm:h-64">
                   <Image
-                    src="/google-ads/doordash-large-pizza-1200.jpg"
-                    alt="Redbrick pepperoni pizza fresh from the oven"
+                    src="/family-special.png"
+                    alt="Two pizzas and a Red Brick salad from Redbrick Coffee and Deli"
                     fill
                     className="object-cover object-center"
                     sizes="(max-width: 1024px) 100vw, 55vw"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-red-950 to-transparent" />
-                  <p className="absolute bottom-5 left-6 rounded-full bg-amber-300 px-4 py-2 text-sm font-extrabold uppercase tracking-widest text-red-950 sm:left-8">Black Friday special</p>
+                  <p className="absolute bottom-5 left-6 rounded-full bg-amber-300 px-4 py-2 text-sm font-extrabold uppercase tracking-widest text-red-950 sm:left-8">Friday family special</p>
+                </div>
+                <div className="px-6 pb-8 sm:px-8">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <p className="font-serif text-8xl font-bold tracking-tight">$30</p>
+                    <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">Two large pizzas<br />+ a salad</h2>
+                  </div>
+                  <p className="mt-4 text-base text-red-100">Bring home dinner. We’re open Fridays until 8pm.</p>
+                  <a href={`${SQUARE_URL}/?location=LG0VKDJCZQ0MM#TV7YXWULVXN3RGQOUVEFWTH7`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-4 text-base font-bold text-red-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                    Order the family special
+                  </a>
+                </div>
+              </div>
+            ) : featuredDay === 'tuesday' ? (
+              <div className="overflow-hidden rounded-[2rem] bg-red-950 text-white shadow-2xl shadow-red-950/20">
+                <div className="relative h-56 overflow-hidden sm:h-64">
+                  <Image
+                    src="/calzone-tuesday-real.png"
+                    alt="Redbrick calzone with a golden crust, melted cheese, and tomato filling, served in a tray"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-red-950/80 via-red-950/10 to-red-950/10" />
+                  <p className="absolute bottom-5 left-6 rounded-full bg-amber-300 px-4 py-2 text-sm font-extrabold uppercase tracking-widest text-red-950 sm:left-8">Calzone Tuesday</p>
+                  <span className="absolute right-6 top-5 rounded-full bg-red-950/80 px-4 py-2 text-sm font-extrabold uppercase tracking-widest text-amber-100">$8 all day</span>
                 </div>
                 <div className="px-6 pb-8 sm:px-8">
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                     <p className="font-serif text-8xl font-bold tracking-tight">$8</p>
-                    <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">Any large<br />1-topping pizza</h2>
+                    <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">Any calzone<br />every Tuesday</h2>
                   </div>
-                  <p className="mt-4 text-base text-red-100">Carry out or In Store Only</p>
-                  <a href={`${SQUARE_URL}/?location=LG0VKDJCZQ0MM&item=DYQGA6GHMKXXCUTF6Q64DT4F#TV7YXWULVXN3RGQOUVEFWTH7`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-4 text-base font-bold text-red-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                  <p className="mt-4 text-base text-red-100">Make Tuesday dinner easy with a calzone made your way.</p>
+                  <a href={`${SQUARE_URL}/?location=LG0VKDJCZQ0MM#S6ZG7LRLOH3QEH22AA4MBMAM`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-4 text-base font-bold text-red-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                     <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-                    Order pizza on Square
+                    Order an $8 calzone
                   </a>
                 </div>
               </div>
             ) : (
               <>
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-red-950 shadow-2xl shadow-red-950/20">
-              <Image
-                src="/norms.jpeg"
-                alt="Redbrick chicken, bacon and ranch sandwich served with seasoned chips"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                priority
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-red-950/85 to-transparent p-6 pt-24 text-white">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-100">A local favorite</p>
-                <p className="mt-1 font-serif text-3xl font-bold">Norm’s Melt</p>
-              </div>
-            </div>
-            <div className="absolute -bottom-7 -left-3 rounded-2xl border-4 border-[#f4eadc] bg-white p-3 shadow-xl sm:-left-8 sm:w-52">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-700">Lunch special</p>
-              <p className="mt-1 font-serif text-3xl font-bold text-red-950">$10</p>
-              <p className="hidden text-xs leading-5 text-stone-600 sm:block">Sandwich, chips, house-made dip &amp; pickle</p>
-            </div>
-            <Image
-              src="/interior.png"
-              alt="Inside Redbrick Coffee and Deli in downtown Salem"
-              className="absolute -right-3 -top-6 hidden h-36 w-48 rounded-2xl border-4 border-[#f4eadc] object-cover shadow-xl sm:block"
-              width={320}
-              height={240}
-            />
+                <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-red-950 shadow-2xl shadow-red-950/20">
+                  <Image
+                    src="/norms.jpeg"
+                    alt="Redbrick chicken, bacon and ranch sandwich served with seasoned chips"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    priority
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-red-950/85 to-transparent p-6 pt-24 text-white">
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-100">A local favorite</p>
+                    <p className="mt-1 font-serif text-3xl font-bold">Norm’s Melt</p>
+                  </div>
+                </div>
+                <div className="absolute -bottom-7 -left-3 rounded-2xl border-4 border-[#f4eadc] bg-white p-3 shadow-xl sm:-left-8 sm:w-52">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-700">Lunch special</p>
+                  <p className="mt-1 font-serif text-3xl font-bold text-red-950">$10</p>
+                  <p className="hidden text-xs leading-5 text-stone-600 sm:block">Sandwich, chips, house-made dip &amp; pickle</p>
+                </div>
+                <Image
+                  src="/interior.png"
+                  alt="Inside Redbrick Coffee and Deli in downtown Salem"
+                  className="absolute -right-3 -top-6 hidden h-36 w-48 rounded-2xl border-4 border-[#f4eadc] object-cover shadow-xl sm:block"
+                  width={320}
+                  height={240}
+                />
               </>
             )}
           </div>
