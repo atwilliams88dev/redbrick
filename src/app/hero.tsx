@@ -4,15 +4,21 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Car, Clock3, MapPin, Phone, ShoppingBag, Star } from 'lucide-react'
+import { isSaturdayPromo, isSaturdaySpecialDay } from './saturday-special'
 import { DIRECTIONS_URL, DOORDASH_URL, PHONE_DISPLAY, PHONE_HREF, SQUARE_URL } from './site-data'
 
 export default function Hero() {
-  const [featuredDay, setFeaturedDay] = useState<'tuesday' | 'friday' | 'default'>('default')
+  const [featuredDay, setFeaturedDay] = useState<'tuesday' | 'friday' | 'saturday' | 'default'>('default')
+
+  const [showSaturday, setShowSaturday] = useState(false)
+  const [specialDay, setSpecialDay] = useState(false)
 
   useEffect(() => {
     const updateDay = () => {
+      setShowSaturday(isSaturdayPromo())
+      setSpecialDay(isSaturdaySpecialDay())
       const previewDay = new URLSearchParams(window.location.search).get('previewDay')
-      if (previewDay === 'tuesday' || previewDay === 'friday') {
+      if (previewDay === 'tuesday' || previewDay === 'friday' || previewDay === 'saturday') {
         setFeaturedDay(previewDay)
         return
       }
@@ -22,7 +28,7 @@ export default function Hero() {
         timeZone: 'America/Chicago',
       }).format(new Date())
 
-      setFeaturedDay(weekday === 'Friday' ? 'friday' : weekday === 'Tuesday' ? 'tuesday' : 'default')
+      setFeaturedDay(weekday === 'Friday' ? 'friday' : weekday === 'Tuesday' ? 'tuesday' : isSaturdayPromo() ? 'saturday' : 'default')
     }
 
     updateDay()
@@ -39,6 +45,11 @@ export default function Hero() {
       id="hero"
       className="relative overflow-hidden bg-[#f4eadc]"
     >
+      {showSaturday && (
+        <div className="bg-red-950 px-6 py-3 text-center text-sm font-bold text-white sm:text-base">
+          Saturday, Dec. 19 only: $8 large one-topping pizzas · Open until 8pm!
+        </div>
+      )}
       <div className="absolute -left-32 top-12 h-72 w-72 rounded-full bg-red-900/5" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[0.92fr_1.08fr] lg:px-8 lg:py-24">
           <div className="relative z-10">
@@ -86,7 +97,33 @@ export default function Hero() {
           </div>
 
           <div className="relative mx-auto w-full max-w-2xl lg:mx-0">
-            {featuredDay === 'friday' ? (
+            {featuredDay === 'saturday' ? (
+              <div className="overflow-hidden rounded-[2rem] bg-red-950 text-white shadow-2xl shadow-red-950/20">
+                <div className="relative h-56 sm:h-64">
+                  <Image
+                    src="/google-ads/doordash-large-pizza-1200.jpg"
+                    alt="Redbrick pepperoni pizza fresh from the oven"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-red-950 to-transparent" />
+                  <p className="absolute bottom-5 left-6 rounded-full bg-amber-300 px-4 py-2 text-sm font-extrabold uppercase tracking-widest text-red-950 sm:left-8">Saturday, December 19</p>
+                </div>
+                <div className="px-6 pb-8 sm:px-8">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <p className="font-serif text-8xl font-bold tracking-tight">$8</p>
+                    <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">Any large<br />1-topping pizza</h2>
+                  </div>
+                  <p className="mt-4 text-base text-red-100">One day only! Open 7am–8pm. Dine in or carry out.</p>
+                  {specialDay ? <a href={`${SQUARE_URL}/?location=LG0VKDJCZQ0MM&item=DYQGA6GHMKXXCUTF6Q64DT4F#TV7YXWULVXN3RGQOUVEFWTH7`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-4 text-base font-bold text-red-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                    Order for pickup
+                  </a> : <p className="mt-6 rounded-2xl bg-white/10 px-6 py-4 text-center font-bold text-amber-200">Special available Saturday only</p>}
+                </div>
+              </div>
+            ) : featuredDay === 'friday' ? (
               <div className="overflow-hidden rounded-[2rem] bg-red-950 text-white shadow-2xl shadow-red-950/20">
                 <div className="relative h-56 sm:h-64">
                   <Image
@@ -172,7 +209,7 @@ export default function Hero() {
           </div>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col gap-3 border-t border-red-900/10 px-6 py-5 text-sm text-stone-600 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-        <p><strong className="text-red-950">Coffee &amp; drinks:</strong> Mon–Thu until 5pm · Fri until 8pm · Sat until 3pm</p>
+        <p><strong className="text-red-950">Coffee &amp; drinks:</strong> Mon–Thu until 5pm · Fri until 8pm · Sat until {specialDay ? '8pm (Dec. 19 only)' : '3pm'}</p>
         <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-bold text-red-900 hover:text-red-700">
           <MapPin className="h-4 w-4" aria-hidden="true" /> Get directions
         </a>

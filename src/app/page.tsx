@@ -59,6 +59,13 @@ const localBusinessJsonLd = {
       closes: '00:00',
     },
   ],
+  specialOpeningHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    validFrom: '2026-12-19',
+    validThrough: '2026-12-19',
+    opens: '07:00',
+    closes: '20:00',
+  }],
   menu: 'https://www.redbrick618.com/menu',
   hasMenu: 'https://www.redbrick618.com/menu',
   hasMap: 'https://www.google.com/maps/search/?api=1&query=Redbrick+Coffee+%26+Deli+Salem+IL',

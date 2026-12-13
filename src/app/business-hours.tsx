@@ -2,6 +2,7 @@
 
 import { CalendarClock, ChefHat, Coffee, Clock3 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { isSaturdayPromo, isSaturdaySpecialDay } from './saturday-special'
 
 type DaySchedule = {
   label: string
@@ -52,7 +53,7 @@ export function TodayHours() {
   useEffect(() => {
     const updateStatus = () => {
       const { dayIndex, time } = getCentralTime()
-      const today = schedule[dayIndex]
+      const today = isSaturdaySpecialDay() ? { label: 'Saturday', open: 7, close: 20, kitchenClose: 20 } : schedule[dayIndex]
 
       if (!today) {
         setStatus({ tone: 'closed', eyebrow: 'Closed today', detail: 'Open Monday at 7am' })
@@ -115,6 +116,13 @@ const weeklyHours = [
 ]
 
 export function WeeklyHours() {
+  const [showSaturday, setShowSaturday] = useState(false)
+  useEffect(() => {
+    const update = () => setShowSaturday(isSaturdayPromo())
+    update()
+    const timer = window.setInterval(update, 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
   return (
     <section id="hours" className="rounded-3xl bg-red-950 p-6 text-white shadow-xl sm:p-8" aria-labelledby="hours-heading">
       <div className="flex items-start gap-4">
@@ -127,6 +135,7 @@ export function WeeklyHours() {
         </div>
       </div>
 
+      {showSaturday && <p className="mt-6 rounded-2xl bg-amber-300 p-4 font-bold text-red-950">Special hours: Saturday, December 19 · 7am–8pm · $8 large one-topping pizzas</p>}
       <div className="mt-7 divide-y divide-white/15 border-y border-white/15">
         {weeklyHours.map((item) => (
           <div key={item.days} className="grid gap-2 py-4 sm:grid-cols-[1.15fr_0.8fr_1.35fr] sm:items-center sm:gap-5">
