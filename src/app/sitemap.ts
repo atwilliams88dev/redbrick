@@ -3,6 +3,12 @@ import type { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
+      url: 'https://www.redbrick618.com/pizza',
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: ['https://www.redbrick618.com/google-ads/doordash-large-pizza-1200.jpg'],
+    },
+    {
       url: 'https://www.redbrick618.com/events',
       lastModified: new Date(),
       changeFrequency: 'monthly',

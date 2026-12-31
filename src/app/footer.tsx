@@ -7,6 +7,7 @@ import { WeeklyHours } from "./business-hours";
 
 const navigation = {
   footer: [
+    { name: 'Pizza in Salem, IL', href: '/pizza', internal: true },
     { name: 'Full Menu', href: '/menu', internal: true },
     { name: 'Events & Catering', href: '/events', internal: true },
     { name: 'Popular Picks', href: '/#specials' },

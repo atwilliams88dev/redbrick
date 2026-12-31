@@ -5,7 +5,7 @@ import { ArrowRight, Car, Check, ShoppingBag } from 'lucide-react'
 import Footer from '../footer'
 import Header from '../header'
 import MobileOrderBar from '../mobile-order-bar'
-import { DOORDASH_URL, SITE_URL, SQUARE_URL } from '../site-data'
+import { DOORDASH_URL, LARGE_PIZZA_URL, SITE_URL, SQUARE_URL } from '../site-data'
 
 export const metadata: Metadata = {
   title: { absolute: 'Redbrick Menu | Coffee, Sandwiches & Pizza in Salem, IL' },
@@ -69,7 +69,7 @@ const foodSections = [
     id: 'pizza',
     title: 'Pizza — 8″ or 14″',
     items: [
-      ['Cheese', '$8 / $12'], ['Pepperoni', '$8 / $12.50'], ['Sausage', '$8 / $12.50'], ['Red Brick Special', '$10 / $15'], ['Build your own', 'Starts at $8 / $10'],
+      ['Cheese', '$8 / $14'], ['Pepperoni', '$8 / $14'], ['Sausage', '$8 / $14'], ['Red Brick Special', '$10 / $16'], ['Build your own', 'Starts at $8 / $10'],
     ],
     note: 'Red Brick Special: bacon, pepperoni, sausage, mushrooms, onions, and peppers. Add meat for $2 each or veggies for $1 each.',
   },
@@ -164,6 +164,12 @@ export default function MenuPage() {
                     {section.items.map(([name, description]) => <div key={name}><h4 className="font-bold text-red-900">{name}</h4><p className="mt-1 text-sm leading-6 text-stone-600">{description}</p></div>)}
                   </div>
                   <p className="mt-7 border-t border-red-900/10 pt-5 text-sm font-semibold leading-6 text-stone-600">{section.note}</p>
+                  {section.id === 'pizza' && (
+                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                      <a href={LARGE_PIZZA_URL} className="rounded-full bg-red-900 px-5 py-3 font-bold text-white hover:bg-red-800">Order a large pizza</a>
+                      <Link href="/pizza" className="font-semibold text-red-900 underline">Explore our pizzas</Link>
+                    </div>
+                  )}
                 </section>
               ))}
             </div>

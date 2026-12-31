@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -66,7 +67,27 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-US">
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Keep ad attribution across www and orders. Only Square emits purchases. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script id="redbrick-ads" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'AW-18503488211', {
+                  cookie_domain: 'redbrick618.com',
+                  allow_ad_personalization_signals: false,
+                  allow_enhanced_conversions: false
+                });
+              `}
+            </Script>
+            <Script src="https://www.googletagmanager.com/gtag/js?id=AW-18503488211" strategy="afterInteractive" />
+          </>
+        )}
+      </body>
     </html>
   );
 }

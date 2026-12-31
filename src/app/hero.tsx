@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Car, Clock3, MapPin, Phone, ShoppingBag, Star } from 'lucide-react'
 import { closureNotice, isNewYearClosure, isNyePromo, isNyeSpecialDay } from './nye-special'
-import { DIRECTIONS_URL, DOORDASH_URL, PHONE_DISPLAY, PHONE_HREF, SQUARE_URL } from './site-data'
+import { LARGE_PIZZA_URL, DIRECTIONS_URL, DOORDASH_URL, PHONE_DISPLAY, PHONE_HREF, SQUARE_URL } from './site-data'
 
 export default function Hero() {
   const [featuredDay, setFeaturedDay] = useState<'tuesday' | 'friday' | 'nye' | 'default'>('default')
@@ -120,7 +120,7 @@ export default function Hero() {
                     <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">Any large<br />1-topping pizza</h2>
                   </div>
                   <p className="mt-4 text-base text-red-100">New Year’s Eve · Open 7am–8pm</p>
-                  <a href={`${SQUARE_URL}/?location=LG0VKDJCZQ0MM&item=DYQGA6GHMKXXCUTF6Q64DT4F#TV7YXWULVXN3RGQOUVEFWTH7`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-4 text-base font-bold text-red-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                  <a href={LARGE_PIZZA_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-4 text-base font-bold text-red-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                     <ShoppingBag className="h-5 w-5" aria-hidden="true" />
                     {specialDay ? 'Order your $8 pizza' : 'View pizza · $8 on Dec. 31'}
                   </a>
