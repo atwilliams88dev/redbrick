@@ -2,7 +2,7 @@
 
 import { CalendarClock, ChefHat, Coffee, Clock3 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { isSaturdayPromo, isSaturdaySpecialDay } from './saturday-special'
+import { closureNotice, isNewYearClosure, isNyePromo, isNyeSpecialDay } from './nye-special'
 
 type DaySchedule = {
   label: string
@@ -52,8 +52,12 @@ export function TodayHours() {
 
   useEffect(() => {
     const updateStatus = () => {
+      if (isNewYearClosure()) {
+        setStatus({ tone: 'closed', eyebrow: 'Closed for New Year’s Day', detail: 'Reopening Saturday, Jan. 2 at 7am' })
+        return
+      }
       const { dayIndex, time } = getCentralTime()
-      const today = isSaturdaySpecialDay() ? { label: 'Saturday', open: 7, close: 20, kitchenClose: 20 } : schedule[dayIndex]
+      const today = isNyeSpecialDay() ? { label: 'Thursday', open: 7, close: 20, kitchenClose: 20 } : schedule[dayIndex]
 
       if (!today) {
         setStatus({ tone: 'closed', eyebrow: 'Closed today', detail: 'Open Monday at 7am' })
@@ -116,9 +120,13 @@ const weeklyHours = [
 ]
 
 export function WeeklyHours() {
-  const [showSaturday, setShowSaturday] = useState(false)
+  const [closed, setClosed] = useState(false)
+  const [showNye, setShowNye] = useState(false)
   useEffect(() => {
-    const update = () => setShowSaturday(isSaturdayPromo())
+    const update = () => {
+      setClosed(isNewYearClosure())
+      setShowNye(isNyePromo())
+    }
     update()
     const timer = window.setInterval(update, 60_000)
     return () => window.clearInterval(timer)
@@ -131,11 +139,11 @@ export function WeeklyHours() {
         </span>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-200">Plan your visit</p>
-          <h2 id="hours-heading" className="mt-1 font-serif text-3xl font-bold">Hours &amp; kitchen</h2>
+          <h2 id="hours-heading" className="mt-1 font-serif text-3xl font-bold">{showNye || closed ? 'Regular weekly hours' : 'Hours & kitchen'}</h2>
         </div>
       </div>
 
-      {showSaturday && <p className="mt-6 rounded-2xl bg-amber-300 p-4 font-bold text-red-950">Special hours: Saturday, December 19 · 7am–8pm · $8 large one-topping pizzas</p>}
+      {(showNye || closed) && <p className="mt-6 rounded-2xl bg-amber-300 p-4 font-bold text-red-950">{showNye && <span className="block">Thursday, Dec. 31 · 7am–8pm · $8 large one-topping pizzas</span>}{closureNotice}</p>}
       <div className="mt-7 divide-y divide-white/15 border-y border-white/15">
         {weeklyHours.map((item) => (
           <div key={item.days} className="grid gap-2 py-4 sm:grid-cols-[1.15fr_0.8fr_1.35fr] sm:items-center sm:gap-5">
@@ -153,7 +161,7 @@ export function WeeklyHours() {
 
       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-white/10 p-4 text-sm text-red-50">
         <Coffee className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
-        <p><strong>Coffee keeps pouring.</strong> Monday through Thursday, the kitchen wraps up at 2pm while the full coffee and drink menu remains available until 5pm.</p>
+        <p><strong>Coffee keeps pouring.</strong> On regular weekdays Monday through Thursday, the kitchen wraps up at 2pm while the full coffee and drink menu remains available until 5pm.</p>
       </div>
     </section>
   )

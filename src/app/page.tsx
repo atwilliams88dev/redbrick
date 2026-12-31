@@ -61,10 +61,16 @@ const localBusinessJsonLd = {
   ],
   specialOpeningHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
-    validFrom: '2026-12-19',
-    validThrough: '2026-12-19',
+    validFrom: '2026-12-31',
+    validThrough: '2026-12-31',
     opens: '07:00',
     closes: '20:00',
+  }, {
+    '@type': 'OpeningHoursSpecification',
+    validFrom: '2027-01-01',
+    validThrough: '2027-01-01',
+    opens: '00:00',
+    closes: '00:00',
   }],
   menu: 'https://www.redbrick618.com/menu',
   hasMenu: 'https://www.redbrick618.com/menu',
